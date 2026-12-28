@@ -13,6 +13,7 @@
 \newcommand{\perm}[3]{[#1\,#2\,#3]}          % permutation symbol
 \newcommand{\uv}[1]{\hat{\mathbf{#1}}}       % unit vector
 \newcommand{\vect}[1]{\mathbf{#1}}
+\usepackage{nccmath}
 
 \title{Maxwell in Spherical coordinates}
 \author{}
@@ -141,24 +142,35 @@
 \section{Maxwell's equations in general curvilinear coordinates}
 % -----------------------------------------------------
 \subsection*{Operator form (SI units)}
+
+Gauss's law for $\vect{D}$ and $\vect{B}$:
 \begin{align}
-  \nabla\!\cdot\!\vect{D} &= \rho \\
-  \nabla\!\times\!\vect{E} &= -\pd{t}\vect{B} \\
-  \nabla\!\cdot\!\vect{B} &= 0 \\
-  \nabla\!\times\!\vect{H} &= \vect{J} + \pd{t}\vect{D}
+\nabla\!\cdot\!\vect{D} &= \rho &
+\nabla\!\cdot\!\vect{B} &= 0
 \end{align}
+Faraday's and Ampère's Law, respectively:
+\begin{align}
+\nabla\!\times\!\vect{E} &= -\pd{t}\vect{B} &  \nabla\!\times\!\vect{H} &= \vect{J} + \pd{t}\vect{D}
+\end{align}
+Constitutive equations: 
 \begin{align}
   \vect{D} &= \epsilon_0\,\vect{E}, &
   \vect{B} &= \mu_0\,\vect{H}
 \end{align}
 
 \subsection*{Expanded form}
+
+Gauss's: 
 \begin{align}
-  \frac{1}{\sqrtg}\pd{i}\bigl(\sqrtg\,D^i\bigr) &= \rho \\
-  \frac{1}{\sqrtg}\perm{i}{j}{k}\,\pd{j}E_k &= -\pd{t}B^i \\
-  \frac{1}{\sqrtg}\pd{i}\bigl(\sqrtg\,B^i\bigr) &= 0 \\
-  \frac{1}{\sqrtg}\perm{i}{j}{k}\,\pd{j}H_k &= J^i + \pd{t}D^i
+\frac{1}{\sqrtg}\pd{i}\bigl(\sqrtg\,D^i\bigr) &= \rho &
+\frac{1}{\sqrtg}\pd{i}\bigl(\sqrtg\,B^i\bigr) &= 0
 \end{align}
+Ampère's and Faraday's laws: 
+\begin{align}
+\frac{1}{\sqrtg}\perm{i}{j}{k}\,\pd{j}H_k &= J^i + \pd{t}D^i &
+\frac{1}{\sqrtg}\perm{i}{j}{k}\,\pd{j}E_k &= -\pd{t}B^i
+\end{align}
+Constituve equations:
 \begin{align}
   D^i &= \epsilon_0\,g^{ij}E_j, &
   B^i &= \mu_0\,g^{ij}H_j
@@ -171,27 +183,22 @@
   g_{ij} &= \delta_{ij}, &
   \sqrtg &= 1
 \end{align}
+Gauss's:
 \begin{align}
-  \pd{x}D_x + \pd{y}D_y + \pd{z}D_z &= \rho \\
-  \pd{y}E_z - \pd{z}E_y &= -\pd{t}B_x \\
-  \pd{z}E_x - \pd{x}E_z &= -\pd{t}B_y \\
-  \pd{x}E_y - \pd{y}E_x &= -\pd{t}B_z \\
-  \pd{x}B_x + \pd{y}B_y + \pd{z}B_z &= 0 \\
-  \pd{y}H_z - \pd{z}H_y &= J_x + \pd{t}D_x \\
-  \pd{z}H_x - \pd{x}H_z &= J_y + \pd{t}D_y \\
-  \pd{x}H_y - \pd{y}H_x &= J_z + \pd{t}D_z
+  \pd{x}D_x + \pd{y}D_y + \pd{z}D_z &= \rho & \pd{x}B_x + \pd{y}B_y + \pd{z}B_z &= 0
 \end{align}
+Faraday's and Ampère's: 
+\begin{align} 
+  \pd{y}E_z - \pd{z}E_y &= -\pd{t}B_x &  \pd{y}H_z - \pd{z}H_y &= J_x + \pd{t}D_x\\
+  \pd{z}E_x - \pd{x}E_z &= -\pd{t}B_y &  \pd{z}H_x - \pd{x}H_z &= J_y + \pd{t}D_y\\
+  \pd{x}E_y - \pd{y}E_x &= -\pd{t}B_z & \pd{x}H_y - \pd{y}H_x &= J_z + \pd{t}D_z
+\end{align}
+Constituve equations: 
 \begin{align}
   D_i &= \epsilon_0E_i, &
   B_i &= \mu_0H_i
 \end{align}
-\begin{align}
-  \nabla\!\cdot\!\vect{D} &= \rho, &
-  \nabla\!\times\!\vect{E} &= -\pd{t}\vect{B}, &
-  \nabla\!\cdot\!\vect{B} &= 0, &
-  \nabla\!\times\!\vect{H} &= \vect{J} + \pd{t}\vect{D}
-\end{align}
-
+\newpage
 % -----------------------------------------------------
 \section{Spherical particularization}
 % -----------------------------------------------------
@@ -203,38 +210,38 @@
 \end{align}
 
 \subsection*{Coordinate components}
+Gauss's:
 \begin{align}
-  \frac{1}{r^2\sin\theta}\,\pd{i}\bigl(r^2\sin\theta\,D^i\bigr) &= \rho \\
-  \perm{i}{j}{k}\,\pd{j}E_k &= -r^2\sin\theta\;\pd{t}B^i \\
-  \frac{1}{r^2\sin\theta}\,\pd{i}\bigl(r^2\sin\theta\,B^i\bigr) &= 0 \\
+  \frac{1}{r^2\sin\theta}\,\pd{i}\bigl(r^2\sin\theta\,D^i\bigr) &= \rho &   \frac{1}{r^2\sin\theta}\,\pd{i}\bigl(r^2\sin\theta\,B^i\bigr) &= 0
+\end{align}
+Faraday's and Ampère's: 
+\begin{align}
+  \perm{i}{j}{k}\,\pd{j}E_k &= -r^2\sin\theta\;\pd{t}B^i &
   \perm{i}{j}{k}\,\pd{j}H_k &= r^2\sin\theta\,\bigl(J^i + \pd{t}D^i\bigr)
 \end{align}
+Constituve equations: 
 \begin{align}
   D^i &= \epsilon_0\,g^{ij}E_j, &
   B^i &= \mu_0\,g^{ij}H_j
 \end{align}
 
 \subsection*{Physical components}
+Gauss's:
 \begin{align}
   \frac{1}{r^2}\pd{r}\bigl(r^2D_r\bigr)
   + \frac{1}{r\sin\theta}\pd{\theta}\bigl(\sin\theta\,D_\theta\bigr)
-  + \frac{1}{r\sin\theta}\pd{\varphi}D_\varphi &= \rho
-\end{align}
-\begin{align}
-  \frac{1}{r\sin\theta}\Bigl(\pd{\theta}\bigl(\sin\theta\,E_\varphi\bigr) - \pd{\varphi}E_\theta\Bigr) &= -\pd{t}B_r \\
-  \frac{1}{r}\Bigl(\frac{1}{\sin\theta}\pd{\varphi}E_r - \pd{r}\bigl(rE_\varphi\bigr)\Bigr) &= -\pd{t}B_\theta \\
-  \frac{1}{r}\Bigl(\pd{r}\bigl(rE_\theta\bigr) - \pd{\theta}E_r\Bigr) &= -\pd{t}B_\varphi
-\end{align}
-\begin{align}
-  \frac{1}{r^2}\pd{r}\bigl(r^2B_r\bigr)
+  + \frac{1}{r\sin\theta}\pd{\varphi}D_\varphi &= \rho\\
+    \frac{1}{r^2}\pd{r}\bigl(r^2B_r\bigr)
   + \frac{1}{r\sin\theta}\pd{\theta}\bigl(\sin\theta\,B_\theta\bigr)
   + \frac{1}{r\sin\theta}\pd{\varphi}B_\varphi &= 0
 \end{align}
+Faraday's and Ampère's: 
 \begin{align}
-  \frac{1}{r\sin\theta}\Bigl(\pd{\theta}\bigl(\sin\theta\,H_\varphi\bigr) - \pd{\varphi}H_\theta\Bigr) &= J_r + \pd{t}D_r \\
-  \frac{1}{r}\Bigl(\frac{1}{\sin\theta}\pd{\varphi}H_r - \pd{r}\bigl(rH_\varphi\bigr)\Bigr) &= J_\theta + \pd{t}D_\theta \\
-  \frac{1}{r}\Bigl(\pd{r}\bigl(rH_\theta\bigr) - \pd{\theta}H_r\Bigr) &= J_\varphi + \pd{t}D_\varphi
+  \frac{1}{r\sin\theta}\Bigl(\pd{\theta}\bigl(\sin\theta\,E_\varphi\bigr) - \pd{\varphi}E_\theta\Bigr) &= -\pd{t}B_r &\frac{1}{r\sin\theta}\Bigl(\pd{\theta}\bigl(\sin\theta\,H_\varphi\bigr) - \pd{\varphi}H_\theta\Bigr) &= J_r + \pd{t}D_r\\
+  \frac{1}{r}\Bigl(\frac{1}{\sin\theta}\pd{\varphi}E_r - \pd{r}\bigl(rE_\varphi\bigr)\Bigr) &= -\pd{t}B_\theta &  \frac{1}{r}\Bigl(\frac{1}{\sin\theta}\pd{\varphi}H_r - \pd{r}\bigl(rH_\varphi\bigr)\Bigr) &= J_\theta + \pd{t}D_\theta\\
+  \frac{1}{r}\Bigl(\pd{r}\bigl(rE_\theta\bigr) - \pd{\theta}E_r\Bigr) &= -\pd{t}B_\varphi & \frac{1}{r}\Bigl(\pd{r}\bigl(rH_\theta\bigr) - \pd{\theta}H_r\Bigr) &= J_\varphi + \pd{t}D_\varphi
 \end{align}
+Constituve equations: 
 \begin{align}
   D_{\hat\imath} &= \epsilon_0E_{\hat\imath}, &
   B_{\hat\imath} &= \mu_0H_{\hat\imath}
@@ -257,32 +264,18 @@
   \eta &= \sqrt{\frac{\mu_0}{\epsilon_0}}
 \end{align}
 
-\subsection*{Postulated spherical wave}
+\subsection*{Spherical wave}
 \begin{align}
-  \vect{E}(r,\theta,\varphi,t) &= \psi_E(r,t)\,\uv{\theta}, &
-  \vect{H}(r,\theta,\varphi,t) &= \psi_H(r,t)\,\uv{\varphi}
+  \vect{H}(r,\theta,\varphi,t) &= \psi_H(r,t)\,\uv{\varphi}, &
+  \vect{E}(r,\theta,\varphi,t) &= \psi_E(r,\theta,t)\,\uv{\theta} + \psi_E(r, \theta, t)\,\uv{r}
 \end{align}
 
-\subsection*{Postulated harmonic spherical wave}
 \begin{align}
-  \psi_E(r,t) &= \frac{E_0}{r}\,e^{j(\omega t-kr)}, &
-  \psi_H(r,t) &= \frac{H_0}{r}\,e^{j(\omega t-kr)}, &
-  k &= k(\omega)
-\end{align}
-\begin{align}
-  \vect{E}_{\mathrm{phys}} &= \operatorname{Re}\{\vect{E}\}, &
-  \vect{H}_{\mathrm{phys}} &= \operatorname{Re}\{\vect{H}\}
+    \vec{H}(r) &= A\left(j\frac{k}{r}+\frac{1}{r^2}\right)\sin(\theta)e^{-jkr}\,\uv{\varphi}, & \vec{H}(r, t) &= \mathbb{R}\left[\vec{H}(r)e^{jwt}\right]
 \end{align}
 
-\subsection*{Any profile as a superposition of harmonic waves}
 \begin{align}
-  f(\tau) &= \frac{1}{2\pi}\int_{-\infty}^{\infty}\hat f(\omega)\,e^{j\omega\tau}\,\dd\omega, &
-  \hat f(\omega) &= \int_{-\infty}^{\infty} f(\tau)\,e^{-j\omega\tau}\,\dd\tau
-\end{align}
-\begin{align}
-  \psi_E(r,t) &= \frac{1}{r}\,f\!\Bigl(t-\frac{r}{c}\Bigr)
-    = \frac{1}{2\pi}\int_{-\infty}^{\infty}\frac{\hat f(\omega)}{r}\,e^{j(\omega t-kr)}\,\dd\omega,
-    \qquad k=\frac{\omega}{c}
+    \vec{H}(r, t) &= \left(\frac{A}{r^2}\sin(\theta)\cos(wt-kr) - A\frac{k}{r}\sin(\theta)\sin(wt-kr)\right)\,\uv{\varphi}
 \end{align}
 % -----------------------------------------------------
 \section{Symmetries}
@@ -307,61 +300,123 @@
   B_\varphi &= \mu_0\psi_H, &
   \pd{t} &\to j\omega
 \end{align}
-
+\newpage
 % -----------------------------------------------------
 \section{Verification in Maxwell's equations}
 % -----------------------------------------------------
-\subsection*{Faraday's law}
-\begin{align}
-  \frac{1}{r\sin\theta}\Bigl(\cancel{\pd{\theta}\bigl(\sin\theta\,E_\varphi\bigr)} - \cancel{\pd{\varphi}E_\theta}\Bigr)
-    &= -\pd{t}B_r
-    \quad\Longrightarrow\quad 0 = 0 \\
-  \frac{1}{r}\Bigl(\cancel{\frac{1}{\sin\theta}\pd{\varphi}E_r} - \cancel{\pd{r}\bigl(rE_\varphi\bigr)}\Bigr)
-    &= -\pd{t}B_\theta
-    \quad\Longrightarrow\quad 0 = 0
-\end{align}
-\begin{align}
-  \frac{1}{r}\Bigl(\pd{r}\bigl(rE_\theta\bigr) - \cancel{\pd{\theta}E_r}\Bigr) &= -\mu_0\,\pd{t}H_\varphi \\
-  -jk\,\frac{E_0}{r}\,e^{j(\omega t-kr)} &= -j\omega\mu_0\,\frac{H_0}{r}\,e^{j(\omega t-kr)} \\
-  k\,E_0 &= \omega\mu_0\,H_0
-\end{align}
 
-\subsection*{Amp\`ere's law}
+\subsection*{Gauss's law for $\vect{B}=\mu_0\vect{H}$}
 \begin{align}
-  \frac{1}{r}\Bigl(\cancel{\pd{r}\bigl(rH_\theta\bigr)} - \cancel{\pd{\theta}H_r}\Bigr)
-    &= \cancel{J_\varphi} + \cancel{\pd{t}D_\varphi}
-    \quad\Longrightarrow\quad 0 = 0
-\end{align}
-\begin{align}
-  \frac{1}{r}\Bigl(\cancel{\frac{1}{\sin\theta}\pd{\varphi}H_r} - \pd{r}\bigl(rH_\varphi\bigr)\Bigr) &= \cancel{J_\theta} + \epsilon_0\,\pd{t}E_\theta \\
-  jk\,\frac{H_0}{r}\,e^{j(\omega t-kr)} &= j\omega\epsilon_0\,\frac{E_0}{r}\,e^{j(\omega t-kr)} \\
-  k\,H_0 &= \omega\epsilon_0\,E_0
-\end{align}
-
-\subsection*{Gauss's law for $\vect{B}$}
-\begin{align}
-  \cancel{\frac{1}{r^2}\pd{r}\bigl(r^2B_r\bigr)}
-  + \cancel{\frac{1}{r\sin\theta}\pd{\theta}\bigl(\sin\theta\,B_\theta\bigr)}
-  + \cancel{\frac{1}{r\sin\theta}\pd{\varphi}B_\varphi} &= 0
+  \mu_0\left(\cancel{\frac{1}{r^2}\pd{r}\bigl(r^2H_r\bigr)}
+  + \cancel{\frac{1}{r\sin\theta}\pd{\theta}\bigl(\sin\theta\,H_\theta\bigr)}
+  + \cancel{\frac{1}{r\sin\theta}\pd{\varphi}H_\varphi}\right) &= 0
   \quad\Longrightarrow\quad 0 = 0
+\end{align}
+
+\subsection*{Amp\`ere's law: $\nabla\!\times\!\vect{H} &= \vect{J} + \pd{t}\vect{D} \quad \& \quad \vect{H}=H_o\hat{\varphi}$}
+
+
+Radial component:
+\begin{align*}
+    \frac{1}{r\sin\theta} \Bigl( \partial_\theta (\sin\theta \, H_\varphi) - \cancel{\partial_\varphi H_\theta} \Bigr) &= \cancel{J_r} + \epsilon_0 \partial_t E_r \\
+    \frac{1}{r\sin\theta} \, \partial_\theta (\sin\theta \, H_\varphi) &= j\omega\epsilon_0 E_r
+\end{align*}
+
+Meridional component:
+Meridional component:
+\begin{align*}
+    \frac{1}{r} \left( \cancel{\frac{1}{\sin\theta}\partial_\varphi H_r} - \partial_r (r H_\varphi) \right) &= \cancel{J_\theta} + \epsilon_0 \partial_t E_\theta \\
+    -\frac{1}{r} \, \partial_r (r H_\varphi) &= j\omega\epsilon_0 E_\theta
+\end{align*}
+Azimuthal component:
+\begin{align}
+  \frac{1}{r}\Bigl(\cancel{\pd{r}\bigl(rH_\theta\bigr)} - \cancel{\pd{\theta}H_r}\Bigr) &= \cancel{J_\varphi} + \epsilon_0\pd{t}E_\varphi
+    \quad\Longrightarrow\quad  E_\varphi= 0
+\end{align}
+
+\subsection*{Faraday's law}
+Radial component: 
+\begin{align}
+  \frac{1}{r\sin\theta}\Bigl(\cancel{\pd{\theta}\bigl(\sin\theta\,E_\varphi\bigr)} - \pd{\varphi}E_\theta\Bigr)
+    &= \cancel{-\mu_0\pd{t}H_r}
+    \quad\Longrightarrow\quad \pd{\varphi}E_\theta = 0 
+\end{align}
+Meridional component:
+\begin{align}
+  \frac{1}{r}\Bigl(\frac{1}{\sin\theta}\pd{\varphi}E_r - \cancel{\pd{r}\bigl(rE_\varphi\bigr)}\Bigr)
+    &= \cancel{-\mu_0\pd{t}H_\theta}
+    \quad\Longrightarrow\quad \pd{\varphi}E_r = 0
+\end{align}
+Azimuthal component:
+\noindent Azimuthal component:
+\begin{align}
+    \frac{1}{r} \Bigl( \partial_r (r E_\theta) - \partial_\theta E_r \Bigr) &= -\mu_0 \partial_t H_\varphi \\
+    \frac{1}{r} \Bigl( \partial_r (r E_\theta) - \partial_\theta E_r \Bigr) &= -j\omega\mu_0 H_\varphi
+\end{align}
+Considering the caractheristics of the electric field obtained: 
+\begin{align*}
+    &\hat{r} \rightarrow \frac{H_0 \cot\theta}{r^2} e^{j(\omega t - kr)} = j\omega\epsilon_0 E_r \\
+    &\hat{\theta} \rightarrow k\,H_0 = \omega\epsilon_0\,E_0 \\
+    &\hat{\varphi} \rightarrow E_\varphi = 0
+\end{align*}
+
+\begin{align}
+\pd{\varphi}E_\theta = 0 \quad \pd{\varphi}E_r = 0 \\ \frac{1}{r} \Bigl( \partial_r (r E_\theta) - \partial_\theta E_r \Bigr) &= -j\omega\mu_0 H_\varphi
 \end{align}
 
 \subsection*{Residual equations (Ampère $r$ and Gauss for $\vect{D}$)}
 \begin{align}
-  \frac{1}{r\sin\theta}\Bigl(\pd{\theta}\bigl(\sin\theta\,H_\varphi\bigr) - \cancel{\pd{\varphi}H_\theta}\Bigr)
-    &= \cancel{J_r} + \cancel{\pd{t}D_r}
-    \quad\Longrightarrow\quad
-    \frac{\cot\theta}{r}\,H_\varphi = 0 \\
-  \cancel{\frac{1}{r^2}\pd{r}\bigl(r^2D_r\bigr)}
-  + \frac{1}{r\sin\theta}\pd{\theta}\bigl(\sin\theta\,D_\theta\bigr)
-  + \cancel{\frac{1}{r\sin\theta}\pd{\varphi}D_\varphi} &= \cancel{\rho}
-  \quad\Longrightarrow\quad
-  \epsilon_0\,\frac{\cot\theta}{r}\,E_\theta = 0
+    \frac{1}{r^2}\partial_r\left(r^2 E_r\right) + \frac{1}{r\sin\theta}\partial_\theta\left(\sin\theta\,E_\theta\right) + \cancel{\frac{1}{r\sin\theta}\partial_\varphi E_\varphi} &= \cancel{\frac{\rho}{\epsilon_0}} \\
+    \frac{1}{r^2}\partial_r\left(\frac{H_0\cot\theta}{j\omega\epsilon_0}e^{j(\omega t - kr)}\right) + \frac{1}{r\sin\theta}\partial_\theta\left(\sin\theta\,\frac{k H_0}{\omega\epsilon_0 r}e^{j(\omega t - kr)}\right) + \cancel{\frac{1}{r\sin\theta}\partial_\varphi E_\varphi} &= 0 \\
+    -\frac{k H_0\cot\theta}{\omega\epsilon_0 r^2}e^{j(\omega t - kr)} + \frac{k H_0\cot\theta}{\omega\epsilon_0 r^2}e^{j(\omega t - kr)} &= 0 \\
+    0 &= 0
 \end{align}
+
+
+%\begin{align}
+ % \frac{1}{r\sin\theta}\Bigl(\pd{\theta}\bigl(\sin\theta\,H_\varphi\bigr) - \cancel{\pd{\varphi}H_\theta}\Bigr)
+ %   &= \cancel{J_r} + \cancel{\pd{t}D_r}
+ %   \quad\Longrightarrow\quad
+ %   \frac{\cot\theta}{r}\,H_\varphi = 0 \\
+ % \cancel{\frac{1}{r^2}\pd{r}\bigl(r^2D_r\bigr)}
+ % + \frac{1}{r\sin\theta}\pd{\theta}\bigl(\sin\theta\,D_\theta\bigr)
+ % + \cancel{\frac{1}{r\sin\theta}\pd{\varphi}D_\varphi} &= \cancel{\rho}
+ % \quad\Longrightarrow\quad
+%  \epsilon_0\,\frac{\cot\theta}{r}\,E_\theta = 0
+%\end{align}
+%\begin{align}
+%  \frac{\bigl|\cot\theta\,\psi/r\bigr|}{\bigl|\pd{r}\psi\bigr|} &= \frac{|\cot\theta|}{kr} \ll 1
+%  \quad\text{for}\quad kr \gg 1
+%\end{align}
+
+%\begin{align}
+%    \nabla·\vect{B} &= 0, & 
+%    B_{\hat\imath} &= \mu_0H_{\hat\imath} =\mu_0H_\varphi  \\
+%    \nabla·\vect{H} &= 0,
+%\end{align}
+
+
+\subsection*{Electic field expression: }
+
+Radial component:
+\begin{align*}
+    \frac{1}{r\sin\theta} \, \partial_\theta (\sin\theta \, H_\varphi) &= j\omega\epsilon_0 E_r \\
+    \frac{2A}{r} \left( j\frac{k}{r} + \frac{1}{r^2} \right) \cos\theta \, e^{-jkr} &= j\omega\epsilon_0 E_r 
+\end{align*}
+
+\begin{align*}
+      E_r &= \frac{2A}{\omega\epsilon_0} \left( \frac{k}{r^2} - \frac{j}{r^3} \right) \cos\theta \, e^{-jkr}
+\end{align*}
+Meridional component:
 \begin{align}
-  \frac{\bigl|\cot\theta\,\psi/r\bigr|}{\bigl|\pd{r}\psi\bigr|} &= \frac{|\cot\theta|}{kr} \ll 1
-  \quad\text{for}\quad kr \gg 1
+    -\frac{1}{r} \, \partial_r (r H_\varphi) &= j\omega\epsilon_0 E_\theta \\
+    -\frac{A}{r} \left( k^2 - j\frac{k}{r} - \frac{1}{r^2} \right) \sin\theta \, e^{-jkr} &= j\omega\epsilon_0 E_\theta 
 \end{align}
+
+\begin{align*}
+        E_\theta &= \frac{A}{\omega\epsilon_0} \left( j\frac{k^2}{r} + \frac{k}{r^2} - \frac{j}{r^3} \right) \sin\theta \, e^{-jkr}
+\end{align*}
+
 
 % -----------------------------------------------------
 \section{Result}
@@ -373,10 +428,12 @@
 \end{align}
 
 \subsection*{Harmonic spherical wave}
+
 \begin{align}
-  \vect{E} &= \frac{E_0}{r}\,e^{j(\omega t-kr)}\,\uv{\theta}, &
-  \vect{H} &= \frac{E_0}{\eta\,r}\,e^{j(\omega t-kr)}\,\uv{\varphi}, &
-  \uv{\theta}\times\uv{\varphi} &= \uv{r}
+\vect{H} &= \mathbb{R}\bigl(H_0\,e^{j(\omega t-kr)}\bigr) = \frac{A}{r^2}\sin\theta e^{j(\omega t-kr)} \hat{\varphi}
+\end{align}
+\begin{align}
+  \vect{E} &= \mathbb{R}\bigl(\frac{E_0}{r}\,e^{j(\omega t-kr)}\bigr) =  \frac{Ak}{\omega\epsilon_0r^2}e^{j(\omega t-kr)}\bigl(2\cos\theta \hat{r}+\sin\theta \hat{\theta} \bigr)
 \end{align}
 
 \subsection*{Arbitrary profile (superposition over $\omega$)}
@@ -398,27 +455,32 @@
 
 \subsection*{Time average of harmonic fields}
 \begin{align}
-  \vect{E}_{\mathrm{phys}} &= \operatorname{Re}\bigl\{\tilde{\vect{E}}\,e^{j\omega t}\bigr\}, &
-  \vect{H}_{\mathrm{phys}} &= \operatorname{Re}\bigl\{\tilde{\vect{H}}\,e^{j\omega t}\bigr\}, &
+  \vect{E}_{\mathrm{phys}} &= \mathbb{R}\bigl\{\tilde{\vect{E}}\,e^{j\omega t}\bigr\}, &
+  \vect{H}_{\mathrm{phys}} &= \mathbb{R}\bigl\{\tilde{\vect{H}}\,e^{j\omega t}\bigr\}, &
   T &= \frac{2\pi}{\omega} \\
   \langle\vect{S}\rangle &= \frac{1}{T}\int_0^T \vect{S}\,\dd t, &
-  \bigl\langle\operatorname{Re}\{a\,e^{j\omega t}\}\operatorname{Re}\{b\,e^{j\omega t}\}\bigr\rangle &= \tfrac12\operatorname{Re}\{a\,b^*\}, &
-  \langle\vect{S}\rangle &= \tfrac12\operatorname{Re}\bigl\{\tilde{\vect{E}}\times\tilde{\vect{H}}^*\bigr\}
+  \bigl\langle\mathbb{R}\{a\,e^{j\omega t}\}\mathbb{R}\{b\,e^{j\omega t}\}\bigr\rangle &= \tfrac12\mathbb{R}\{a\,b^*\}, &
+  \langle\vect{S}\rangle &= \tfrac12\mathbb{R}\bigl\{\tilde{\vect{E}}\times\tilde{\vect{H}}^*\bigr\}
 \end{align}
 
 \subsection*{Phasors of the harmonic spherical wave}
 \begin{align}
-  \tilde{\vect{E}} &= \frac{E_0}{r}\,e^{-jkr}\,\uv{\theta}, &
-  \tilde{\vect{H}} &= \frac{E_0}{\eta\,r}\,e^{-jkr}\,\uv{\varphi}
+  \tilde{\vect{E}} &= E_r\hat{r} + E_\theta\hat{\theta}, &
+  \tilde{\vect{H}} &= H_\varphi\,\uv{\varphi}
 \end{align}
 
 \subsection*{Evaluation}
-\begin{align}
-  \tilde{\vect{E}}\times\tilde{\vect{H}}^*
-    &= \frac{E_0}{r}\,e^{-jkr}\,\frac{E_0^*}{\eta\,r}\,e^{jkr}\;\uv{\theta}\times\uv{\varphi}
-    = \frac{|E_0|^2}{\eta\,r^2}\,\uv{r} \\
-  \langle\vect{S}\rangle &= \frac{|E_0|^2}{2\,\eta\,r^2}\,\uv{r}
-\end{align}
+\begin{align*}
+    \tilde{\vect{E}}\times\tilde{\vect{H}}^*
+    &= E_\theta H_\varphi ^* \hat{r} - E_r H_\varphi ^* \hat{\theta} 
+\end{align*}
+\begin{align*}
+\tilde{\vect{E}}\times\tilde{\vect{H}}^* &= \frac{(A\sin(\theta))^2}{w\epsilon_0r^2}\bigl(k^3-j\frac{1}{r^2}\bigr)\hat{r}+\frac{j\sin(2\theta)A^2}{w\epsilon_0r^3}\bigl(k^2+\frac{1}{r^2}\bigr)\hat{\theta}
+\end{align*}
+
+\begin{align*}
+    \langle\vect{S}\rangle &= \frac{(A\sin\theta)^2k^3}{2w\epsilon_0r^2}\hat{r}
+\end{align*}
 
 \subsection*{Check with the instantaneous fields}
 \begin{align}
